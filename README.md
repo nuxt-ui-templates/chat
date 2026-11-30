@@ -69,6 +69,8 @@ AI_GATEWAY_API_KEY=<your-vercel-ai-gateway-api-key>
 > [!TIP]
 > With [Vercel AI Gateway](https://vercel.com/docs/ai-gateway), you don't need individual API keys for OpenAI, Anthropic, etc. It provides a unified API to access hundreds of models through a single endpoint with automatic load balancing, fallbacks, and spend monitoring.
 
+On Vercel, the routes that create a chat or call the model are protected by [BotID](https://vercel.com/docs/botid), which blocks requests that don't come from a browser. Elsewhere the check is skipped. BotID is not a rate limit, so for production also add a [rate limit](https://vercel.com/docs/vercel-firewall/vercel-waf/rate-limiting) on the paths starting with `/api/chats`, so it also covers the model calls on `/api/chats/:id`.
+
 ### Authentication (Optional)
 
 This template uses [nuxt-auth-utils](https://github.com/atinux/nuxt-auth-utils) for authentication with GitHub OAuth.

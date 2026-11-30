@@ -6,7 +6,8 @@ export default defineNuxtConfig({
     '@comark/vue',
     '@nuxthub/core',
     'nuxt-auth-utils',
-    'nuxt-csurf'
+    'nuxt-csurf',
+    'botid/nuxt'
   ],
 
   devtools: {

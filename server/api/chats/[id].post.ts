@@ -10,6 +10,7 @@ import type { GoogleLanguageModelOptions } from '@ai-sdk/google'
 import { google } from '@ai-sdk/google'
 import type { OpenAILanguageModelResponsesOptions } from '@ai-sdk/openai'
 import { openai } from '@ai-sdk/openai'
+import { checkBotId } from 'botid/server'
 
 defineRouteMeta({
   openAPI: {
@@ -19,6 +20,12 @@ defineRouteMeta({
 })
 
 export default defineEventHandler(async (event) => {
+  // BotID only runs on Vercel, it needs the deployment's OIDC token
+  const { isBot } = process.env.VERCEL ? await checkBotId() : { isBot: false }
+  if (isBot) {
+    throw createError({ status: 403, statusText: 'Forbidden' })
+  }
+
   const session = await getUserSession(event)
 
   const id = getRouterParam(event, 'id', { decode: true })!

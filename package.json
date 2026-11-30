@@ -29,6 +29,7 @@
     "@vercel/blob": "^2.9.0",
     "@vueuse/core": "^14.4.0",
     "ai": "^7.0.184",
+    "botid": "^1.5.13",
     "date-fns": "^4.4.0",
     "drizzle-orm": "^0.45.4",
     "nuxt": "^4.7.0",
