@@ -13,23 +13,23 @@
     "db:migrate": "nuxt db migrate"
   },
   "dependencies": {
-    "@ai-sdk/anthropic": "^4.0.111",
-    "@ai-sdk/google": "^4.0.128",
-    "@ai-sdk/openai": "^4.0.125",
-    "@ai-sdk/vue": "^4.0.184",
-    "@comark/vue": "^0.9.2",
+    "@ai-sdk/anthropic": "^4.0.115",
+    "@ai-sdk/google": "^4.0.133",
+    "@ai-sdk/openai": "^4.0.130",
+    "@ai-sdk/vue": "^4.0.191",
+    "@comark/vue": "^0.10.0",
     "@iconify-json/logos": "^1.2.21",
-    "@iconify-json/lucide": "^1.2.161",
-    "@iconify-json/simple-icons": "^1.2.104",
+    "@iconify-json/lucide": "^1.2.164",
+    "@iconify-json/simple-icons": "^1.2.105",
     "@libsql/client": "^0.18.0",
     "@nuxt/ui": "^4.13.1",
-    "@nuxthub/core": "^0.10.13",
+    "@nuxthub/core": "^0.10.15",
     "@shikijs/langs": "^4.6.0",
     "@tanstack/charts": "^1.5.0",
     "@vercel/blob": "^2.9.0",
     "@vueuse/core": "^14.4.0",
-    "ai": "^7.0.184",
-    "botid": "^1.5.13",
+    "ai": "^7.1.1",
+    "botid": "^1.5.14",
     "date-fns": "^4.4.0",
     "drizzle-orm": "^0.45.4",
     "nuxt": "^4.7.1",
@@ -47,7 +47,7 @@
     "eslint": "^10.16.0",
     "eslint-plugin-better-tailwindcss": "^4.11.0",
     "typescript": "^6.0.3",
-    "vue-tsc": "^3.3.14"
+    "vue-tsc": "^3.4.0"
   },
-  "packageManager": "pnpm@12.23.0"
+  "packageManager": "pnpm@12.26.0"
 }
