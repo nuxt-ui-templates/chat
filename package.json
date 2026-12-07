@@ -17,6 +17,7 @@
     "@ai-sdk/google": "^4.0.133",
     "@ai-sdk/openai": "^4.0.130",
     "@ai-sdk/vue": "^4.0.191",
+    "@comark/plugin-shiki": "^0.10.0",
     "@comark/vue": "^0.10.0",
     "@iconify-json/logos": "^1.2.21",
     "@iconify-json/lucide": "^1.2.164",
@@ -35,7 +36,6 @@
     "nuxt": "^4.7.1",
     "nuxt-auth-utils": "^0.6.2",
     "nuxt-csurf": "^1.6.6",
-    "shiki": "^4.6.0",
     "striptags": "3.2.0",
     "tailwindcss": "^4.3.5",
     "zod": "^4.6.7"
