@@ -4,8 +4,22 @@ import type { DropdownMenuItem } from '@nuxt/ui'
 const { loggedIn, openInPopup } = useUserSession()
 const { renameChat, deleteChat } = useChatActions()
 
-const sidebarOpen = ref(false)
+const route = useRoute()
+
+// One model for both states of the sidebar: expanded on desktop, the menu on mobile
+const sidebarOpen = useState('sidebar-open', () => true)
 const searchOpen = ref(false)
+
+// Same breakpoint as `USidebar`, the menu closes on navigation but the desktop sidebar stays
+const isDesktop = () => window.matchMedia('(min-width: 64rem)').matches
+
+function closeMenu() {
+  if (!isDesktop()) {
+    sidebarOpen.value = false
+  }
+}
+
+watch(() => route.fullPath, closeMenu)
 
 const { data: chats, refresh: refreshChats } = await useFetch('/api/chats', {
   key: 'chats',
@@ -29,7 +43,7 @@ onNuxtReady(async () => {
 watch(loggedIn, () => {
   refreshChats()
 
-  sidebarOpen.value = false
+  closeMenu()
 })
 
 const { groups } = useChats(chats)
@@ -66,24 +80,27 @@ function getChatActions(item: { id: string, label: string }): DropdownMenuItem[]
 defineShortcuts({
   meta_o: () => {
     navigateTo('/')
+  },
+  meta_k: {
+    usingInput: true,
+    handler: () => {
+      searchOpen.value = !searchOpen.value
+    }
   }
 })
 </script>
 
 <template>
-  <UDashboardGroup unit="rem">
-    <UDashboardSidebar
-      id="default"
+  <div class="flex h-svh overflow-hidden">
+    <USidebar
       v-model:open="sidebarOpen"
-      :min-size="12"
-      collapsible
-      resizable
-      :menu="{ inset: true }"
-      class="border-r-0 py-4 dark:[--ui-bg-elevated:var(--ui-color-neutral-900)]"
+      collapsible="icon"
+      variant="inset"
+      class="dark:[--ui-bg-elevated:var(--ui-color-neutral-900)]"
     >
-      <template #header="{ collapsed }">
+      <template #header="{ state, close }">
         <NuxtLink
-          v-if="!collapsed"
+          v-if="state === 'expanded'"
           to="/"
           class="flex items-end gap-0.5 outline-primary/25 focus-visible:outline-3 rounded-md"
         >
@@ -91,10 +108,26 @@ defineShortcuts({
           <span class="text-xl font-bold text-highlighted">Chat</span>
         </NuxtLink>
 
-        <UDashboardSidebarCollapse class="ms-auto" />
+        <UButton
+          :icon="state === 'expanded' ? 'i-lucide-panel-left-close' : 'i-lucide-panel-left-open'"
+          color="neutral"
+          variant="ghost"
+          aria-label="Toggle sidebar"
+          class="ms-auto hidden lg:flex"
+          @click="sidebarOpen = !sidebarOpen"
+        />
+
+        <UButton
+          icon="i-lucide-x"
+          color="neutral"
+          variant="ghost"
+          aria-label="Close menu"
+          class="ms-auto lg:hidden"
+          @click="close"
+        />
       </template>
 
-      <template #default="{ collapsed }">
+      <template #default="{ state }">
         <UNavigationMenu
           :items="[{
             label: 'New chat',
@@ -109,7 +142,7 @@ defineShortcuts({
               searchOpen = true
             }
           }]"
-          :collapsed="collapsed"
+          :collapsed="state === 'collapsed'"
           orientation="vertical"
         >
           <template #item-trailing="{ item }">
@@ -127,9 +160,8 @@ defineShortcuts({
         </UNavigationMenu>
 
         <UNavigationMenu
-          v-if="!collapsed"
+          v-if="state === 'expanded'"
           :items="items"
-          :collapsed="collapsed"
           orientation="vertical"
           :ui="{
             link: 'overflow-hidden pr-7.5',
@@ -157,11 +189,11 @@ defineShortcuts({
         </UNavigationMenu>
       </template>
 
-      <template #footer="{ collapsed }">
-        <UserMenu v-if="loggedIn" :collapsed="collapsed" />
+      <template #footer="{ state }">
+        <UserMenu v-if="loggedIn" :collapsed="state === 'collapsed'" />
         <UButton
           v-else
-          :label="collapsed ? '' : 'Login with GitHub'"
+          :label="state === 'collapsed' ? '' : 'Login with GitHub'"
           icon="i-simple-icons-github"
           color="neutral"
           variant="ghost"
@@ -169,24 +201,30 @@ defineShortcuts({
           @click="openInPopup('/auth/github')"
         />
       </template>
-    </UDashboardSidebar>
+    </USidebar>
 
-    <UDashboardSearch
-      v-model:open="searchOpen"
-      placeholder="Search chats..."
-      :groups="[{
-        id: 'links',
-        items: [{
-          label: 'New chat',
-          to: '/',
-          icon: 'i-lucide-circle-plus',
-          kbds: ['meta', 'o']
-        }]
-      }, ...groups]"
-    />
+    <UModal v-model:open="searchOpen" title="Search chats" :ui="{ content: 'sm:max-w-3xl h-full sm:h-112' }">
+      <template #content>
+        <UCommandPalette
+          placeholder="Search chats..."
+          close
+          :groups="[{
+            id: 'links',
+            items: [{
+              label: 'New chat',
+              to: '/',
+              icon: 'i-lucide-circle-plus',
+              kbds: ['meta', 'o']
+            }]
+          }, ...groups]"
+          @update:model-value="searchOpen = false"
+          @update:open="searchOpen = $event"
+        />
+      </template>
+    </UModal>
 
-    <div class="flex-1 flex m-4 lg:ml-0 rounded-lg ring ring-default bg-default/75 shadow-sm min-w-0 overflow-hidden">
+    <div class="flex-1 flex m-4 lg:ms-0 rounded-lg ring ring-default bg-default/75 shadow-sm min-w-0 overflow-hidden">
       <slot />
     </div>
-  </UDashboardGroup>
+  </div>
 </template>
