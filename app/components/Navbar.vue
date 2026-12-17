@@ -3,8 +3,12 @@ const sidebarOpen = useState('sidebar-open', () => true)
 </script>
 
 <template>
-  <div class="absolute top-0 inset-x-0 z-10 h-(--ui-header-height) flex items-center justify-between gap-1.5 px-4 backdrop-blur-sm">
-    <div class="flex items-center gap-1.5 min-w-0">
+  <UHeader
+    :toggle="false"
+    class="absolute top-0 inset-x-0 z-10 border-b-0 bg-transparent"
+    :ui="{ container: 'max-w-none sm:px-4 lg:px-4', left: 'min-w-0', right: 'shrink-0' }"
+  >
+    <template #left>
       <UButton
         icon="i-lucide-menu"
         color="neutral"
@@ -15,9 +19,9 @@ const sidebarOpen = useState('sidebar-open', () => true)
       />
 
       <slot name="title" />
-    </div>
+    </template>
 
-    <div class="flex items-center shrink-0 gap-1.5">
+    <template #right>
       <slot />
 
       <UColorModeButton />
@@ -30,6 +34,6 @@ const sidebarOpen = useState('sidebar-open', () => true)
         class="lg:hidden"
         aria-label="New chat"
       />
-    </div>
-  </div>
+    </template>
+  </UHeader>
 </template>
