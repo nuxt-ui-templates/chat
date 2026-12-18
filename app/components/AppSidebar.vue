@@ -78,6 +78,7 @@ function getChatActions(item: { id: string, label: string }): DropdownMenuItem[]
         color="neutral"
         variant="ghost"
         aria-label="Toggle sidebar"
+        :aria-expanded="sidebarOpen"
         class="ms-auto hidden lg:flex"
         @click="sidebarOpen = !sidebarOpen"
       />
