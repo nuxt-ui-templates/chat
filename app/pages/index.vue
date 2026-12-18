@@ -95,7 +95,7 @@ const quickChats = [
   <div class="relative flex flex-col flex-1 min-w-0 min-h-0">
     <AppNavbar />
 
-    <div class="flex flex-col flex-1 overflow-y-auto overscroll-none">
+    <div class="flex flex-col flex-1 overflow-y-auto">
       <div class="flex flex-1">
         <UContainer class="flex-1 flex flex-col justify-center gap-4 sm:gap-6 py-8">
           <h1 class="text-3xl sm:text-4xl text-highlighted font-bold">
