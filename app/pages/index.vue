@@ -93,7 +93,7 @@ const quickChats = [
 
 <template>
   <div class="relative flex flex-col flex-1 min-w-0 min-h-0">
-    <Navbar />
+    <AppNavbar />
 
     <div class="flex flex-col flex-1 overflow-y-auto">
       <div class="flex flex-1">

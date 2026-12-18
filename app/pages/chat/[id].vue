@@ -205,7 +205,7 @@ onMounted(() => {
 
 <template>
   <div v-if="data?.id" class="relative flex flex-col flex-1 min-w-0 min-h-0">
-    <Navbar>
+    <AppNavbar>
       <template #title>
         <ChatTitle
           :chat-id="data!.id"
@@ -221,7 +221,7 @@ onMounted(() => {
         :visibility="visibility"
         @update:visibility="visibility = $event"
       />
-    </Navbar>
+    </AppNavbar>
 
     <div class="flex flex-col flex-1 overflow-y-auto overscroll-none scroll-pt-(--ui-header-height)">
       <div class="flex flex-1">
