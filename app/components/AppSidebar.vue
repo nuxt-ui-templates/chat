@@ -66,6 +66,15 @@ function getChatActions(item: { id: string, label: string }): DropdownMenuItem[]
     class="dark:[--ui-bg-elevated:var(--ui-color-neutral-900)]"
   >
     <template #header="{ state, close }">
+      <UButton
+        icon="i-lucide-x"
+        color="neutral"
+        variant="ghost"
+        aria-label="Close sidebar"
+        class="lg:hidden"
+        @click="close"
+      />
+
       <NuxtLink
         v-if="state === 'expanded'"
         to="/"
@@ -83,15 +92,6 @@ function getChatActions(item: { id: string, label: string }): DropdownMenuItem[]
         :aria-expanded="sidebarOpen"
         class="ms-auto hidden lg:flex"
         @click="sidebarOpen = !sidebarOpen"
-      />
-
-      <UButton
-        icon="i-lucide-x"
-        color="neutral"
-        variant="ghost"
-        aria-label="Close menu"
-        class="ms-auto lg:hidden"
-        @click="close"
       />
     </template>
 
