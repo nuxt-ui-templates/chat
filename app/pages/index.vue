@@ -92,16 +92,10 @@ const quickChats = [
 </script>
 
 <template>
-  <UDashboardPanel
-    id="home"
-    class="min-h-0"
-    :ui="{ body: 'p-0 sm:p-0' }"
-  >
-    <template #header>
-      <Navbar />
-    </template>
+  <div class="relative flex flex-col flex-1 min-w-0 min-h-0">
+    <AppNavbar />
 
-    <template #body>
+    <div class="flex flex-col flex-1 overflow-y-auto">
       <div class="flex flex-1">
         <UContainer class="flex-1 flex flex-col justify-center gap-4 sm:gap-6 py-8">
           <h1 class="text-3xl sm:text-4xl text-highlighted font-bold">
@@ -133,6 +127,6 @@ const quickChats = [
           </div>
         </UContainer>
       </div>
-    </template>
-  </UDashboardPanel>
+    </div>
+  </div>
 </template>
