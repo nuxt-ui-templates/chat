@@ -69,16 +69,8 @@ const quickChats = [
     icon: 'i-logos-vue'
   },
   {
-    label: 'Tell me more about UnJS',
-    icon: 'i-logos-unjs'
-  },
-  {
-    label: 'Why should I consider VueUse?',
-    icon: 'i-logos-vueuse'
-  },
-  {
-    label: 'Tailwind CSS best practices',
-    icon: 'i-logos-tailwindcss-icon'
+    label: 'What\'s new in the AI SDK?',
+    icon: 'i-simple-icons-vercel'
   },
   {
     label: 'What is the weather in Bordeaux?',
