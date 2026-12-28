@@ -13,29 +13,29 @@
     "db:migrate": "nuxt db migrate"
   },
   "dependencies": {
-    "@ai-sdk/anthropic": "^4.0.125",
-    "@ai-sdk/google": "^4.0.146",
-    "@ai-sdk/openai": "^4.0.141",
-    "@ai-sdk/vue": "^4.0.205",
-    "@comark/plugin-shiki": "^0.10.1",
-    "@comark/vue": "^0.10.1",
+    "@ai-sdk/anthropic": "^4.0.129",
+    "@ai-sdk/google": "^4.0.149",
+    "@ai-sdk/openai": "^4.0.145",
+    "@ai-sdk/vue": "^4.0.211",
+    "@comark/plugin-shiki": "^0.11.0",
+    "@comark/vue": "^0.11.0",
     "@iconify-json/logos": "^1.2.21",
-    "@iconify-json/lucide": "^1.2.168",
+    "@iconify-json/lucide": "^1.2.169",
     "@iconify-json/simple-icons": "^1.2.107",
     "@libsql/client": "^0.18.0",
     "@nuxt/ui": "^4.13.3",
     "@nuxthub/core": "^0.10.17",
-    "@shikijs/langs": "^4.6.1",
-    "@tanstack/charts": "^1.5.1",
+    "@shikijs/langs": "^4.8.2",
+    "@tanstack/charts": "^1.6.1",
     "@vercel/blob": "^2.9.0",
     "@vueuse/core": "^14.4.0",
-    "ai": "^7.1.15",
-    "botid": "^1.5.16",
+    "ai": "^7.1.21",
+    "botid": "^1.5.17",
     "date-fns": "^4.4.0",
     "drizzle-orm": "^0.45.4",
     "nuxt": "^4.7.1",
     "nuxt-auth-utils": "^0.6.5",
-    "nuxt-csurf": "^1.6.6",
+    "nuxt-csurf": "^1.7.0",
     "striptags": "3.2.0",
     "tailwindcss": "^4.3.5",
     "zod": "^4.6.7"
@@ -47,7 +47,7 @@
     "eslint": "^10.17.0",
     "eslint-plugin-better-tailwindcss": "^4.12.0",
     "typescript": "^6.0.3",
-    "vue-tsc": "^3.4.3"
+    "vue-tsc": "^3.4.5"
   },
-  "packageManager": "pnpm@12.30.1"
+  "packageManager": "pnpm@12.31.0"
 }
