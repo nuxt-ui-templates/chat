@@ -27,7 +27,7 @@
     "@nuxthub/core": "^0.10.17",
     "@shikijs/langs": "^4.8.2",
     "@tanstack/charts": "^1.6.1",
-    "@vercel/blob": "^2.9.0",
+    "@vercel/blob": "^3.0.1",
     "@vueuse/core": "^14.4.0",
     "ai": "^7.1.21",
     "botid": "^1.5.17",
