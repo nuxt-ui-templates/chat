@@ -30,7 +30,7 @@ export function useFileUploadWithStatus(chatId: string, queue?: Ref<ChatPromptQu
 
   const upload = useUpload(`/api/upload/${chatId}`, {
     method: 'PUT',
-    headers: { [headerName]: csrf }
+    headers: { [headerName]: csrf! }
   })
 
   // Looked up again after each upload: a file can be removed from the prompt or queued while it uploads
@@ -51,7 +51,7 @@ export function useFileUploadWithStatus(chatId: string, queue?: Ref<ChatPromptQu
   function deleteBlob(pathname: string) {
     $fetch(`/api/upload/${pathname}` as string, {
       method: 'DELETE',
-      headers: { [headerName]: csrf }
+      headers: { [headerName]: csrf! }
     }).catch((error) => {
       console.error('Failed to delete file from blob:', error)
     })

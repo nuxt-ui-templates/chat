@@ -44,7 +44,7 @@ async function updateVisibility(value: 'public' | 'private') {
   try {
     await $fetch(`/api/chats/${props.chatId}/visibility`, {
       method: 'PATCH',
-      headers: { [headerName]: csrf },
+      headers: { [headerName]: csrf! },
       body: { visibility: value }
     })
   } catch {
