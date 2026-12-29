@@ -38,7 +38,7 @@ async function createChat(prompt: string) {
 
   const chat = await $fetch('/api/chats', {
     method: 'POST',
-    headers: { [headerName]: csrf },
+    headers: { [headerName]: csrf! },
     body: {
       id: chatId,
       message: {

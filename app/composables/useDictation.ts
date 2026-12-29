@@ -124,7 +124,7 @@ export function useDictation() {
   async function open(abort: AbortController, { onMaxDuration }: { onMaxDuration?: () => void }) {
     const { token } = await $fetch<{ token: string }>('/api/transcription/token', {
       method: 'POST',
-      headers: { [headerName]: csrf }
+      headers: { [headerName]: csrf! }
     })
     if (cancelled) return
 

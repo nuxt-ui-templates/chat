@@ -32,7 +32,7 @@ export function useChatActions() {
     try {
       await $fetch(`/api/chats/${id}/title`, {
         method: 'PATCH',
-        headers: { [headerName]: csrf },
+        headers: { [headerName]: csrf! },
         body: { title: result }
       })
 
@@ -69,7 +69,7 @@ export function useChatActions() {
     try {
       await $fetch(`/api/chats/${id}`, {
         method: 'DELETE',
-        headers: { [headerName]: csrf }
+        headers: { [headerName]: csrf! }
       })
 
       toast.add({
